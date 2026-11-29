@@ -1,0 +1,20 @@
+services:
+  market-research-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: market-research-ai
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - LOG_LEVEL=INFO
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/market_research.db
+      - VECTOR_STORE_PATH=/app/data/vector_store
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - path: .env
+        required: false
