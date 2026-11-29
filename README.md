@@ -9,6 +9,8 @@
 
 An AI-powered decision-support platform designed to automate market research, competitor analysis, customer intelligence, RAG-based document exploration, and data-driven business decisions using **Agentic AI**, **LangGraph**, and **Google Gemini**.
 
+![MarketResearchAI Live Dashboard](docs/images/dashboard-preview.jpg)
+
 ---
 
 ## Architecture Overview
