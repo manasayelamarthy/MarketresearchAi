@@ -20,7 +20,7 @@ langgraph-prebuilt==1.1.3
 
 # Vector Store / Embeddings
 sentence-transformers==4.1.0
-faiss-cpu==1.11.0
+faiss-cpu>=1.9.0
 numpy==1.26.4
 
 # HTTP Client
