@@ -1,6 +1,13 @@
 # Multi-Agent Market Research and Business Decision System
 
-An AI-powered decision-support platform designed to automate market research, competitor analysis, customer intelligence, RAG-based document exploration, and data-driven business decisions using **Agentic AI** and **LangGraph**.
+[![Deployment](https://img.shields.io/badge/Deployment-Render%20Live-brightgreen)](https://dashboard.render.com/)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688.svg)](https://fastapi.tiangolo.com/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1.2-orange.svg)](https://langchain-ai.github.io/langgraph/)
+[![Model](https://img.shields.io/badge/Model-Gemini%203.5%20Flash%20Lite-4285F4.svg)](https://aistudio.google.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+An AI-powered decision-support platform designed to automate market research, competitor analysis, customer intelligence, RAG-based document exploration, and data-driven business decisions using **Agentic AI**, **LangGraph**, and **Google Gemini**.
 
 ---
 
@@ -82,7 +89,7 @@ backend\.venv\Scripts\Activate.ps1   # Windows PowerShell
 # source backend/.venv/bin/activate  # macOS / Linux
 ```
 
-### 2. Configure Environment Variables (Optional)
+### 2. Configure Environment Variables
 
 Create or update `.env` in the root folder:
 
@@ -90,11 +97,11 @@ Create or update `.env` in the root folder:
 # Database
 DATABASE_URL=sqlite+aiosqlite:///./market_research.db
 
-# LLM Configuration (Optional: defaults to local/mock/offline fallback)
-LLM_PROVIDER=freellmapi
-LLM_BASE_URL=http://localhost:3001/v1
-LLM_MODEL=nemotron-3-ultra-550b
-LLM_API_KEY=your_llm_api_key
+# LLM Configuration (Google Gemini, OpenAI, or Local Ollama)
+LLM_PROVIDER=gemini
+LLM_MODEL=gemini-3.5-flash-lite
+LLM_API_KEY=your_gemini_api_key_here
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 
 # External Search & Financial Data (Optional: high-fidelity mock fallback provided)
 WEB_SEARCH_API_KEY=your_tavily_or_serper_key
@@ -197,7 +204,25 @@ MarketResearchAI/
 
 ## Deployment
 
-### Option 1: Docker Compose (Recommended)
+### Option 1: Render.com (Verified Production Deployment)
+
+The project is pre-configured for **Render Native Python 3.12 Web Service**:
+
+1. **Connect Repository:** Link `https://github.com/manasayelamarthy/MarketresearchAi` in the Render dashboard.
+2. **Build Settings:**
+   - **Environment:** `Python 3`
+   - **Build Command:** `pip install -r backend/requirements.txt`
+   - **Start Command:** `bash start.sh`
+   - **Instance Type:** `Free ($0/month)`
+3. **Environment Variables:**
+   - `PYTHONPATH`: `backend`
+   - `LLM_PROVIDER`: `gemini`
+   - `LLM_MODEL`: `gemini-3.5-flash-lite`
+   - `LLM_API_KEY`: `<your_gemini_api_key>`
+   - `LLM_BASE_URL`: `https://generativelanguage.googleapis.com/v1beta/openai/`
+   - `SECRET_KEY`: `<your-random-secret-key>`
+
+### Option 2: Docker Compose
 
 1. **Build and start the container:**
    ```bash
@@ -213,24 +238,13 @@ MarketResearchAI/
    docker compose down
    ```
 
-### Option 2: Standalone Docker
+### Option 3: Vercel Serverless
 
+The root directory contains `vercel.json` and a lightweight production `requirements.txt`:
 ```bash
-# Build the image
-docker build -t market-research-ai .
-
-# Run the container
-docker run -d -p 8001:8000 \
-  -v $(pwd)/data:/app/data \
-  --name market-research-ai \
-  market-research-ai
+npx vercel
 ```
-
-### Option 3: Cloud PaaS (Render / Railway / Fly.io / GCP Cloud Run)
-
-- **Dockerfile Detection:** All modern cloud platforms automatically detect the root `Dockerfile`.
-- **Port:** The application binds to `${PORT:-8000}` automatically via environment variable.
-- **Persistent Disk:** Attach a persistent volume at `/app/data` to preserve the SQLite database and FAISS vector index between deploys.
+Set `PYTHONPATH=backend` in your Vercel project environment variables.
 
 ### Option 4: Linux VPS / Bare Metal (Systemd + Nginx)
 
