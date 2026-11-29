@@ -23,10 +23,10 @@ class Settings(BaseSettings):
     # ============================================================
     # LLM Configuration
     # ============================================================
-    llm_provider: str = Field(default="freellmapi", alias="LLM_PROVIDER")
-    llm_model: str = Field(default="nemotron-3-ultra", alias="LLM_MODEL")
-    llm_base_url: str = Field(default="http://localhost:8000/v1", alias="LLM_BASE_URL")
-    llm_api_key: str = Field(default="", alias="LLM_API_KEY")
+    llm_provider: str = Field(default="freellmapi", validation_alias=AliasChoices("LLM_PROVIDER", "PROVIDER"))
+    llm_model: str = Field(default="nemotron-3-ultra", validation_alias=AliasChoices("LLM_MODEL", "MODEL"))
+    llm_base_url: str = Field(default="http://localhost:8000/v1", validation_alias=AliasChoices("LLM_BASE_URL", "BASE_URL"))
+    llm_api_key: str = Field(default="", validation_alias=AliasChoices("LLM_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "API_KEY"))
     llm_temperature: float = Field(default=0.1, alias="LLM_TEMPERATURE", ge=0.0, le=2.0)
     llm_max_tokens: int = Field(default=4096, alias="LLM_MAX_TOKENS", gt=0)
 

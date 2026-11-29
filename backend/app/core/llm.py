@@ -20,6 +20,8 @@ class LLMProvider(str, Enum):
     ANTHROPIC = "anthropic"
     LOCAL = "local"
     MOCK = "mock"
+    GEMINI = "gemini"
+    GOOGLE = "google"
 
 
 class MockChatModel(BaseChatModel):
@@ -213,6 +215,20 @@ class LLMFactory:
                 api_version=kwargs.get("api_version", "2024-02-15-preview"),
                 temperature=temperature,
                 max_tokens=max_tokens,
+                **kwargs,
+            )
+
+        elif provider in (LLMProvider.GEMINI, LLMProvider.GOOGLE):
+            gemini_base = "https://generativelanguage.googleapis.com/v1beta/openai/"
+            target_base = base_url if (base_url and "localhost" not in base_url and "generativelanguage" in base_url) else gemini_base
+            return ChatOpenAI(
+                model=model or "gemini-1.5-flash",
+                base_url=target_base,
+                api_key=api_key,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                timeout=kwargs.get("timeout", 45.0),
+                max_retries=kwargs.get("max_retries", 2),
                 **kwargs,
             )
 
