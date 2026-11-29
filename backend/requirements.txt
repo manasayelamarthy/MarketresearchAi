@@ -6,7 +6,8 @@ pydantic-settings==2.9.1
 python-dotenv==1.2.4
 
 # Database
-sqlalchemy==2.1.9
+sqlalchemy[asyncio]>=2.0.0
+greenlet>=3.0.0
 aiosqlite==0.22.1
 alembic==1.16.1
 
